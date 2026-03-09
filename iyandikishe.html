@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusTicketRW - Injira & Iyandikishe</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f0f2f5;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .logo-box {
+            width: 65px;
+            height: 65px;
+            background: #3498db;
+            color: white;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin: 0 auto 20px;
+            transform: rotate(-10deg);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #3498db;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px 13px 45px;
+            border: 1px solid #e1e8ed;
+            border-radius: 10px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 13px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-auth:hover {
+            background: #2980b9;
+        }
+
+        /* Guhinduranya amapaji */
+        #signup-form { display: none; }
+
+        .toggle-text {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        .toggle-text span {
+            color: #3498db;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .toggle-text span:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-card">
+        <div class="logo-box">
+            <i class="fas fa-bus"></i>
+        </div>
+
+        <div id="login-section">
+            <h2>Injira</h2>
+            <p class="subtitle">Wandika numero ya telefone ukomeze</p>
+            <form id="form-login">
+                <div class="form-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" placeholder="Numero ya telefone" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Ijambo ry'ibanga" required>
+                </div>
+                <button type="submit" class="btn-auth">Injira</button>
+            </form>
+            <div class="toggle-text">
+                Ntabwo ufite konti? <span onclick="toggleAuth()">Iyandikishe hano</span>
+            </div>
+        </div>
+
+        <div id="signup-form">
+            <h2>Iyandikishe</h2>
+            <p class="subtitle">Yunganya amakuru yawe utangire gukoresha BusTicketRW</p>
+            <form id="form-signup">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Izina ryawe ryose" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" placeholder="Numero ya telefone" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Ijambo ry'ibanga rishya" required>
+                </div>
+                <button type="submit" class="btn-auth" style="background: #2ecc71;">Kora Konti</button>
+            </form>
+            <div class="toggle-text">
+                Ufite konti? <span onclick="toggleAuth()">Injira hano</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleAuth() {
+            const loginSec = document.getElementById('login-section');
+            const signupSec = document.getElementById('signup-form');
+
+            if (loginSec.style.display === "none") {
+                loginSec.style.display = "block";
+                signupSec.style.display = "none";
+            } else {
+                loginSec.style.display = "none";
+                signupSec.style.display = "block";
+            }
+        }
+
+        // Simulating the actions
+        document.getElementById('form-login').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Turi kugenzura niba uri muri sisitemu...");
+        };
+
+        document.getElementById('form-signup').onsubmit = (e) => {
+            e.preventDefault();
+            alert("Konti yawe iri gukorwa neza! Murakoze kwiyandikisha.");
+        };
+    </script>
+
+</body>
+</html>

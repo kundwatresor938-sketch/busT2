@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - BusTicketRW</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { display: flex; background: #f0f2f5; min-height: 100vh; }
+        
+        /* Sidebar */
+        .sidebar { width: 250px; background: #1a252f; color: white; padding: 20px; }
+        .sidebar h2 { color: #3498db; margin-bottom: 30px; text-align: center; }
+        .sidebar a { display: block; color: #bdc3c7; padding: 12px; text-decoration: none; border-radius: 5px; margin-bottom: 5px; }
+        .sidebar a:hover { background: #34495e; color: white; }
+
+        /* Main */
+        .content { flex: 1; padding: 30px; }
+        .header { display: flex; justify-content: space-between; margin-bottom: 30px; }
+        
+        /* Form Box */
+        .add-bus-form { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .add-bus-form h3 { margin-bottom: 15px; color: #2c3e50; }
+        .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        input { padding: 10px; border: 1px solid #ddd; border-radius: 5px; flex: 1; min-width: 150px; }
+        .btn-add { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        
+        /* Table */
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #3498db; color: white; }
+        .btn-delete { background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Admin RW</h2>
+        <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="#"><i class="fas fa-bus"></i> Imodoka</a>
+        <a href="#"><i class="fas fa-sign-out-alt"></i> Sohoka</a>
+    </div>
+
+    <div class="content">
+        <div class="header">
+            <h2 id="welcomeText">Urakaze neza!</h2>
+        </div>
+
+        <div class="add-bus-form">
+            <h3>Ongeramo Imodoka Nshya</h3>
+            <form id="busForm" class="input-row">
+                <input type="text" id="busCompany" placeholder="Izina rya Kompanyi (ex: Ritco)" required>
+                <input type="text" id="busRoute" placeholder="Urugendo (ex: Kigali - Huye)" required>
+                <input type="number" id="busPrice" placeholder="Igiciro (RWF)" required>
+                <button type="submit" class="btn-add">Emeza</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Kompanyi</th>
+                    <th>Urugero</th>
+                    <th>Igiciro</th>
+                    <th>Igikorwa</th>
+                </tr>
+            </thead>
+            <tbody id="busTableBody">
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        const busForm = document.getElementById('busForm');
+        const busTableBody = document.getElementById('busTableBody');
+        const welcomeText = document.getElementById('welcomeText');
+
+        
+        const adminName = localStorage.getItem('username') || "Admin";
+        welcomeText.innerText = "Urakaze neza, " + adminName + "!";
+
+        
+        let busList = JSON.parse(localStorage.getItem('allBuses')) || [];
+
+        function renderBuses() {
+            busTableBody.innerHTML = "";
+            busList.forEach((bus, index) => {
+                const row = `
+                    <tr>
+                        <td>${bus.company}</td>
+                        <td>${bus.route}</td>
+                        <td>${bus.price} RWF</td>
+                        <td><button class="btn-delete" onclick="deleteBus(${index})">Siba</button></td>
+                    </tr>
+                `;
+                busTableBody.innerHTML += row;
+            });
+        }
+
+        // 3. Iyo ukanze "Emeza"
+        busForm.onsubmit = function(e) {
+            e.preventDefault();
+            
+            const newBus = {
+                company: document.getElementById('busCompany').value,
+                route: document.getElementById('busRoute').value,
+                price: document.getElementById('busPrice').value
+            };
+
+            busList.push(newBus); // Ongeramo imodoka nshya mu rutonde
+            localStorage.setItem('allBuses', JSON.stringify(busList)); // Bika byose
+            
+            busForm.reset(); // Siba ibyanditse mu tuzu
+            renderBuses(); // Ongera wubake table
+        };
+
+        // 4. Gusiba imodoka
+        window.deleteBus = function(index) {
+            busList.splice(index, 1); // Kuraho imodoka imwe
+            localStorage.setItem('allBuses', JSON.stringify(busList)); // Ongera ubike
+            renderBuses();
+        };
+
+       
+        renderBuses();
+    </script>
+</body>
+</html>

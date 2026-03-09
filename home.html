@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket RW | Katisha Itike mu Rugo</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .logo span {
+            color: #3498db;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        .btn-login {
+            background: #3498db;
+            color: white !important;
+            padding: 8px 20px;
+            border-radius: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2069');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 10px;
+        }
+
+        .search-container {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .input-group {
+            background: #f0f2f5;
+            padding: 12px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            flex: 1;
+            min-width: 200px;
+            border: 1px solid #ddd;
+        }
+
+        .input-group i {
+            color: #3498db;
+            margin-right: 12px;
+        }
+
+        .input-group input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .btn-search {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 0 30px;
+            height: 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+            flex-shrink: 0;
+        }
+
+        .btn-search:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 60px 8%;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 45px;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .search-box { flex-direction: column; }
+            .btn-search { width: 100%; }
+        }
+        /* ================= FOOTER PREMIUM ================= */
+
+.footer {
+    background: linear-gradient(135deg, #1a252f, #2c3e50);
+    color: #fff;
+    padding-top: 60px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    padding: 0 8% 50px;
+}
+
+.footer-col h3 span {
+    color: #3498db;
+}
+
+.footer-col h4 {
+    margin-bottom: 20px;
+    color: #3498db;
+}
+
+.footer-col p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    text-decoration: none;
+    color: #ccc;
+    transition: 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #3498db;
+    padding-left: 5px;
+}
+
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons a {
+    display: inline-block;
+    margin-right: 10px;
+    background: #3498db;
+    color: white;
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+    text-align: center;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background: #e67e22;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 18px;
+    background: #111;
+    font-size: 14px;
+    color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        text-align: center;
+    }
+
+    .social-icons a {
+        margin-bottom: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">BusTicket<span>RW</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Ahabanza</a></li>
+            <li><a href="#">Ingendo</a></li>
+            <li><a href="#">Amakuru</a></li>
+            <li><a href="injira.html" class="btn-login">Injira</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Gura itike yawe uri mutugo</h1>
+            <p>Uburyo bworoshye, bwihuse kandi bwizewe bwo gutegura urugendo.</p>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <div class="input-group">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" id="origin" placeholder="urava">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-location-arrow"></i>
+                        <input type="text" id="destination" placeholder="ujya">
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="date" id="travelDate">
+                    </div>
+                    <button class="btn-search" id="searchBtn">Shaka Imodoka</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <div class="feature-card">
+            <i class="fas fa-mobile-alt"></i>
+            <h3>Kwishura kuri Momo</h3>
+            <p>Huzanya na MTN Mobile Money cyangwa Airtel Money mu masegonda make.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-ticket-alt"></i>
+            <h3>Itike kuri SMS</h3>
+            <p>Erekana itike yawe kuri telefone ukigera kuri gare, nta gupapa urupapuro.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-clock"></i>
+            <h3>Zirinda Umwanya</h3>
+            <p>Reba imodoka zihari n'amasaha zihagurukiraho utiriwe ujya kuri gare.</p>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchBtn = document.getElementById('searchBtn');
+            const travelDate = document.getElementById('travelDate');
+
+            // 1. Kubuza guhitamo itariki yashize
+            const today = new Date().toISOString().split('T')[0];
+            travelDate.setAttribute('min', today);
+            travelDate.value = today;
+
+            // 2. Imikorere ya Buto
+            searchBtn.addEventListener('click', () => {
+                const from = document.getElementById('origin').value.trim();
+                const to = document.getElementById('destination').value.trim();
+
+                if (!from || !to) {
+                    alert("Nyabuneka zuzuzamo aho uva n'aho ujya!");
+                    return;
+                }
+
+                if (from.toLowerCase() === to.toLowerCase()) {
+                    alert("Aho uva n'aho ujya ntibishobora gufata hamwe!");
+                    return;
+                }
+                function 
+
+                // Loading animation
+                searchBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Loading...';
+                searchBtn.disabled = true;
+
+                setTimeout(() => {
+                    alert(`Murakoze! Turi gushaka imodoka ziva ${from} zijya ${to}...`);
+                    searchBtn.innerHTML = 'Shaka Imodoka';
+                    searchBtn.disabled = false;
+                }, 1500);
+            });
+        });
+    </script>
+    <footer class="footer">
+    <div class="footer-container">
+
+        <!-- Column 1 -->
+        <div class="footer-col">
+            <h3>BusTicket<span>RW</span></h3>
+            <p>Uburyo bwizewe bwo kugura itike ya bus uri mu rugo. Tuguhuza n’ingendo zizewe mu Rwanda hose.</p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <!-- Column 2 -->
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Ahabanza</a></li>
+                <li><a href="#">Ingendo</a></li>
+                <li><a href="#">Ibiciro</a></li>
+                <li><a href="#">Twandikire</a></li>
+            </ul>
+        </div>
+
+        <!-- Column 3 -->
+        <div class="footer-col">
+            <h4>Duhamagare</h4>
+            <p><i class="fas fa-phone"></i> +250 78 000 0000</p>
+            <p><i class="fas fa-envelope"></i> info@busticketrw.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Kigali, Rwanda</p>
+        </div>
+
+        <!-- Column 4 (Map) -->
+        <div class="footer-col">
+            <h4>Aho Duherereye</h4>
+            <iframe 
+                src="https://www.google.com/maps?q=Kigali,Rwanda&output=embed"
+                width="100%" 
+                height="200" 
+                style="border:0; border-radius:10px;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 BusTicketRW. Uburenganzira bwose burabitswe.</p>
+    </div>
+</footer>
+</body>
+</html>
